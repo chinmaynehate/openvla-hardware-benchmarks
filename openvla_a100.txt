@@ -1,0 +1,97 @@
+A100
+
+Tier 1
+
+BF16:
+
+CUDA_VISIBLE_DEVICES=0 \
+python experiments/robot/libero/run_libero_eval_instrumented.py \
+  --model_family openvla \
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \
+  --task_suite_name libero_spatial \
+  --center_crop True \
+  --num_tasks 1 \
+  --num_trials_per_task 10 \
+  --dtype bf16 \
+  --attn_impl flash_attention_2 \
+  --profile_ops True \
+  --profile_steps 3 \
+  --seed 7 \
+  --run_id_note "a100_spatial_tier1_bf16_fa2_final_dec5"
+
+
+FP16:
+
+CUDA_VISIBLE_DEVICES=0 \
+python experiments/robot/libero/run_libero_eval_instrumented.py \
+  --model_family openvla \
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \
+  --task_suite_name libero_spatial \
+  --center_crop True \
+  --num_tasks 1 \
+  --num_trials_per_task 10 \
+  --dtype fp16 \
+  --attn_impl flash_attention_2 \
+  --profile_ops True \
+  --profile_steps 3 \
+  --seed 7 \
+  --run_id_note "a100_spatial_tier1_fp16_fa2_final"
+
+
+
+Tier 2:
+
+INT 8:
+CUDA_VISIBLE_DEVICES=0 \
+python experiments/robot/libero/run_libero_eval_instrumented.py \
+  --model_family openvla \
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \
+  --task_suite_name libero_spatial \
+  --center_crop True \
+  --num_tasks 1 \
+  --num_trials_per_task 10 \
+  --load_in_8bit True \
+  --dtype bf16 \
+  --attn_impl flash_attention_2 \
+  --profile_ops True \
+  --profile_steps 3 \
+  --seed 7 \
+  --run_id_note "a100_spatial_tier2_int8_bf16compute_fa2_final"
+
+
+NF 4:
+CUDA_VISIBLE_DEVICES=1 \
+python experiments/robot/libero/run_libero_eval_instrumented.py \
+  --model_family openvla \
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \
+  --task_suite_name libero_spatial \
+  --center_crop True \
+  --num_tasks 1 \
+  --num_trials_per_task 10 \
+  --load_in_4bit True \
+  --dtype bf16 \
+  --attn_impl flash_attention_2 \
+  --profile_ops True \
+  --profile_steps 3 \
+  --seed 7 \
+  --run_id_note "a100_spatial_tier2_nf4_bf16compute_fa2_final"
+
+
+Tier 3:
+BF16 with SDPA:
+CUDA_VISIBLE_DEVICES=2 \
+python experiments/robot/libero/run_libero_eval_instrumented.py \
+  --model_family openvla \
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \
+  --task_suite_name libero_spatial \
+  --center_crop True \
+  --num_tasks 1 \
+  --num_trials_per_task 10 \
+  --dtype bf16 \
+  --attn_impl sdpa \
+  --profile_ops True \
+  --profile_steps 3 \
+  --seed 7 \
+  --run_id_note "a100_spatial_tier3_bf16_sdpa_final"
+
+
